@@ -1,3 +1,9 @@
+history.scrollRestoration = "manual";
+
+window.addEventListener("load", () => {
+  window.scrollTo(0, 0);
+});
+
 const sections = document.querySelectorAll(
   "#benefits, #specifications, #how-to, #contact",
 );
@@ -39,4 +45,19 @@ const observer = new IntersectionObserver(
   },
 );
 
-hiddenElements.forEach((el) => observer.observe(el));
+hiddenElements.forEach((el) => {
+  observer.observe(el);
+});
+
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+
+  setTimeout(() => {
+    preloader.classList.add("preloader-hidden");
+
+    setTimeout(() => {
+      preloader.remove();
+    }, 500);
+  }, 1200);
+});
+

@@ -72,6 +72,11 @@ html {
     cursor: pointer;
     color: var(--white-color);
     justify-self: end;
+    transition: all 0.3s ease;
+}
+
+.btn1_img {
+    transition: transform 0.3s ease;
 }
 
 .btn1:hover {
@@ -79,8 +84,11 @@ html {
 }
 
 .btn1:hover .btn1_img {
-    display: flex;
-    align-items: flex-start;
+    transform: translateY(-3px);
+}
+
+.btn1:active {
+    transform: translateY(1px) scale(0.98);
 }
 
 .btn2 {
@@ -89,11 +97,16 @@ html {
     border: none;
     border-radius: 50px;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .btn2:hover {
     background-color: var(--green-color);
     color: var(--white-color);
+}
+
+.btn2:active {
+    transform: translateY(1px) scale(0.98);
 }
 
 /* Text Style */
@@ -167,6 +180,61 @@ html {
 
 body {
     padding: 0 40px 20px;
+}
+
+
+/* Preloader Styles */
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: var(--white-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+
+    transition: opacity .5s ease;
+}
+
+#preloader.preloader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.preloader-logo {
+    font-size: 60px;
+    font-weight: 500;
+    font-family: "Roboto Flex", sans-serif;
+    letter-spacing: -5%;
+
+    width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    border-right: 3px solid var(--green-color);
+
+    animation:
+        typing 1.2s steps(8) forwards,
+        cursor .7s infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 115px;
+    }
+}
+
+@keyframes cursor {
+    50% {
+        border-color: transparent;
+    }
 }
 
 /* Navigation */
